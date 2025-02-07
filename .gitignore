@@ -1,0 +1,4 @@
+test.pl
+mealie/build
+*.swp
+*.lock-waf*
