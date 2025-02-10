@@ -1,40 +1,22 @@
 #include <pebble.h>
 
+#include "MainMenu.h"
+
 static Window *s_window;
-static SimpleMenuLayer *main_menu;
 
-/* static struct SimpleMenuItem item1 = { */
-/*         .title = "title", */
-/*         .subtitle = NULL, */
-/*         .icon = NULL, */
-/*         .callback = NULL */
-/* }; */
-/*  */
-
-
-static struct SimpleMenuItem item1;
-
-static struct SimpleMenuItem* main_menu_items = {item1};
-static const struct SimpleMenuSection main_menu_sections = {
-    .title = NULL,
-    .items = main_menu_items,
-    .num_items = 1
-};
 
 static void prv_window_load(Window *window) {
   Layer *window_layer = window_get_root_layer(window);
   GRect bounds = layer_get_bounds(window_layer);
 
-  main_menu = simple_menu_layer_create(
-          GRect(0, 72, bounds.size.w, 20), window, &main_menu_sections, 1, NULL
-  );
+  SimpleMenuLayer* main_menu = main_menu_create(window); 
 
   layer_add_child(window_layer, simple_menu_layer_get_layer(main_menu));
 }
 
 
 static void prv_window_unload(Window *window) {
-  simple_menu_layer_destroy(main_menu);
+    main_menu_destroy();
 }
 
 static void prv_init(void) {
