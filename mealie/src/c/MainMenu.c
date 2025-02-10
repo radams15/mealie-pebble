@@ -1,22 +1,40 @@
 #include <pebble.h>
 
-static SimpleMenuLayer *main_menu;
-static SimpleMenuItem item1;
+static SimpleMenuLayer *menu;
 
-static SimpleMenuItem main_menu_items[1];
-static const SimpleMenuSection main_menu_sections[1];
+static SimpleMenuItem menu_items[1];
+static SimpleMenuSection menu_sections[1];
+
+static void init_sections() {
+  menu_sections[0] = (SimpleMenuSection) {
+    .num_items = 1,
+    .items = menu_items
+  };
+}
+
+static void init_items() {
+  menu_items[0] = (SimpleMenuItem) {
+    .title = "Shopping Lists",
+    .callback = NULL
+  };
+}
+
 
 SimpleMenuLayer* main_menu_create(Window* window) {
   Layer *window_layer = window_get_root_layer(window);
   GRect bounds = layer_get_bounds(window_layer);
 
-  main_menu = simple_menu_layer_create(
-          bounds, window, &main_menu_sections, 1, NULL
+  init_sections();
+  init_items();
+
+  menu = simple_menu_layer_create(
+          bounds, window, &menu_sections, 1, NULL
   );
 
-  return main_menu;
+
+  return menu;
 }
 
 void main_menu_destroy() {
-  simple_menu_layer_destroy(main_menu);
+  simple_menu_layer_destroy(menu);
 }
