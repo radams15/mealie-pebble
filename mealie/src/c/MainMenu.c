@@ -1,4 +1,4 @@
-#include <pebble.h>
+#include "MainMenu.h"
 
 static SimpleMenuLayer *menu;
 
@@ -12,20 +12,20 @@ static void init_sections() {
   };
 }
 
-static void init_items() {
+static void init_items(MainMenuCallbacks_t* callbacks) {
   menu_items[0] = (SimpleMenuItem) {
     .title = "Shopping Lists",
-    .callback = NULL
+    .callback = callbacks->shopping_list_cb
   };
 }
 
 
-SimpleMenuLayer* main_menu_create(Window* window) {
+SimpleMenuLayer* main_menu_create(Window* window, MainMenuCallbacks_t callbacks) {
   Layer *window_layer = window_get_root_layer(window);
   GRect bounds = layer_get_bounds(window_layer);
 
   init_sections();
-  init_items();
+  init_items(&callbacks);
 
   menu = simple_menu_layer_create(
           bounds, window, &menu_sections, 1, NULL
