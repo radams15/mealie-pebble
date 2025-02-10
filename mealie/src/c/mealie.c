@@ -1,43 +1,44 @@
 #include <pebble.h>
 
 static Window *s_window;
-static TextLayer *s_text_layer;
+static SimpleMenuLayer *main_menu;
 
-static void prv_select_click_handler(ClickRecognizerRef recognizer, void *context) {
-  text_layer_set_text(s_text_layer, "Select");
-}
+/* static struct SimpleMenuItem item1 = { */
+/*         .title = "title", */
+/*         .subtitle = NULL, */
+/*         .icon = NULL, */
+/*         .callback = NULL */
+/* }; */
+/*  */
 
-static void prv_up_click_handler(ClickRecognizerRef recognizer, void *context) {
-  text_layer_set_text(s_text_layer, "Up");
-}
 
-static void prv_down_click_handler(ClickRecognizerRef recognizer, void *context) {
-  text_layer_set_text(s_text_layer, "Down");
-}
+static struct SimpleMenuItem item1;
 
-static void prv_click_config_provider(void *context) {
-  window_single_click_subscribe(BUTTON_ID_SELECT, prv_select_click_handler);
-  window_single_click_subscribe(BUTTON_ID_UP, prv_up_click_handler);
-  window_single_click_subscribe(BUTTON_ID_DOWN, prv_down_click_handler);
-}
+static struct SimpleMenuItem* main_menu_items = {item1};
+static const struct SimpleMenuSection main_menu_sections = {
+    .title = NULL,
+    .items = main_menu_items,
+    .num_items = 1
+};
 
 static void prv_window_load(Window *window) {
   Layer *window_layer = window_get_root_layer(window);
   GRect bounds = layer_get_bounds(window_layer);
 
-  s_text_layer = text_layer_create(GRect(0, 72, bounds.size.w, 20));
-  text_layer_set_text(s_text_layer, "Press a button");
-  text_layer_set_text_alignment(s_text_layer, GTextAlignmentCenter);
-  layer_add_child(window_layer, text_layer_get_layer(s_text_layer));
+  main_menu = simple_menu_layer_create(
+          GRect(0, 72, bounds.size.w, 20), window, &main_menu_sections, 1, NULL
+  );
+
+  layer_add_child(window_layer, simple_menu_layer_get_layer(main_menu));
 }
 
+
 static void prv_window_unload(Window *window) {
-  text_layer_destroy(s_text_layer);
+  simple_menu_layer_destroy(main_menu);
 }
 
 static void prv_init(void) {
   s_window = window_create();
-  window_set_click_config_provider(s_window, prv_click_config_provider);
   window_set_window_handlers(s_window, (WindowHandlers) {
     .load = prv_window_load,
     .unload = prv_window_unload,
