@@ -2,13 +2,13 @@
 
 #include "MainMenu.h"
 
-static Window *s_window;
+static Window* main_menu_window;
 
 static void main_menu_shopping_list_clicked(int index, void *ctx) {
     printf("Shopping list!\n");
 }
 
-static void prv_window_load(Window *window) {
+static void main_window_load(Window *window) {
   Layer *window_layer = window_get_root_layer(window);
   GRect bounds = layer_get_bounds(window_layer);
 
@@ -17,29 +17,29 @@ static void prv_window_load(Window *window) {
   layer_add_child(window_layer, simple_menu_layer_get_layer(main_menu));
 }
 
-
-static void prv_window_unload(Window *window) {
+static void main_window_unload(Window *window) {
     main_menu_destroy();
 }
 
-static void prv_init(void) {
-  s_window = window_create();
-  window_set_window_handlers(s_window, (WindowHandlers) {
-    .load = prv_window_load,
-    .unload = prv_window_unload,
+static void main_window_init(void) {
+  main_menu_window = window_create();
+
+  window_set_window_handlers(main_menu_window, (WindowHandlers) {
+    .load = main_window_load,
+    .unload = main_window_unload,
   });
-  const bool animated = true;
-  window_stack_push(s_window, animated);
+
+  window_stack_push(main_menu_window, true);
 }
 
 static void prv_deinit(void) {
-  window_destroy(s_window);
+  window_destroy(main_menu_window);
 }
 
 int main(void) {
-  prv_init();
+  main_window_init();
 
-  APP_LOG(APP_LOG_LEVEL_DEBUG, "Done initializing, pushed window: %p", s_window);
+  APP_LOG(APP_LOG_LEVEL_DEBUG, "Done initializing, pushed window: %p", main_menu_window);
 
   app_event_loop();
   prv_deinit();
