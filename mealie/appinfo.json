@@ -1,5 +1,8 @@
 {
-  "appKeys": {},
+  "appKeys": [
+    "baseUrl",
+    "apiKey"
+  ],
   "capabilities": [
     "configurable"
   ],

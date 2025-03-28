@@ -1,12 +1,34 @@
 var UI = require('ui');
 var Feature = require('platform/feature');
+var Settings = require('settings');
+
+var Clay = require('clay');
+var clayConfig = require('config');
 
 var Mealie = require('mealie');
 
-const token = '***REMOVED***';
+var clay = new Clay(clayConfig);
 
-Mealie.setToken(token);
-Mealie.setBase('***REMOVED***');
+Pebble.addEventListener('showConfiguration', function(e) {
+  Pebble.openURL(clay.generateUrl());
+});
+
+Pebble.addEventListener('webviewclosed', function(e) {
+    console.log('Event!');
+  if (e && !e.response) {
+    return;
+  }
+  var dict = clay.getSettings(e.response);
+
+  Settings.option(dict);
+});
+
+
+var baseUrl = Settings.option('baseUrl');
+var apiKey = Settings.option('apiKey');
+
+Mealie.setToken(apiKey);
+Mealie.setBase(baseUrl);
 
 var titleColor = Feature.color('black', 'black');
 var subtitleColor = Feature.color('#AAAAAA', 'black');
@@ -148,4 +170,8 @@ function showMainMenu() {
     mainMenu.show();
 }
 
-showMainMenu();
+if(baseUrl != '' && apiKey != '') {
+    showMainMenu();
+} else {
+    showTextBox('Update Settings', 'Please set the base URL and API key in the settings, then re-open the app');
+}
