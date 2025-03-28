@@ -23,6 +23,7 @@ var Mealie = {
         ajax({
             url: `${this.base}/api/${path}`,
             type: 'GET',
+            data: data,
             headers: { Authorization: `Bearer ${this.token}` },
             success: function(data, status, xhr) {
                 callback(data);
@@ -47,7 +48,31 @@ var Mealie = {
                 (x) => [x.display, x.id]
             ));
         });
-    }
+    },
+    getRecipes: function(callback) {
+        this._apiGet('recipes', {}, function(data) {
+            callback(data.items.map(
+                (x) => [x.name, x.id]
+            ));
+        });
+    },
+    getRecipe: function(id, callback) {
+        this._apiGet(`recipes/${id}`, {}, function(data) {
+            callback(
+                data.name,
+                data.recipeIngredient.map((x) => [x.display]),
+                data.recipeInstructions.map((x) => [x.text]),
+                data.id
+            )
+        });
+    },
+    getMealplans: function(callback) {
+        this._apiGet('households/mealplans', {}, function(data) {
+            callback(data.items.map(
+                (x) => [x.recipe.name, x.date, x.recipe.id]
+            ));
+        });
+    },
 };
 
 
