@@ -4,15 +4,11 @@
 
 static Window* main_menu_window;
 
-static void main_menu_shopping_list_clicked(int index, void *ctx) {
-    printf("Shopping list!\n");
-}
-
 static void main_window_load(Window *window) {
   Layer *window_layer = window_get_root_layer(window);
   GRect bounds = layer_get_bounds(window_layer);
 
-  AutoMenuLayer_t* main_menu = main_menu_create(window, (MainMenuCallbacks_t){ main_menu_shopping_list_clicked }); 
+  AutoMenuLayer_t* main_menu = main_menu_create(window); 
 
   layer_add_child(window_layer, simple_menu_layer_get_layer(main_menu->menu_layer));
 }
