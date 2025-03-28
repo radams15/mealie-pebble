@@ -3,8 +3,8 @@
   "capabilities": [
     "configurable"
   ],
-  "companyName": "Meiguro",
-  "longName": "Pebble.js",
+  "companyName": "therhys.co.uk",
+  "longName": "Mealie",
   "resources": {
     "media": [
       {
@@ -31,7 +31,7 @@
     ]
   },
   "sdkVersion": "3",
-  "shortName": "Pebble.js",
+  "shortName": "Mealie",
   "targetPlatforms": [
     "aplite",
     "basalt",
@@ -39,9 +39,9 @@
     "diorite",
     "emery"
   ],
-  "uuid": "133215f0-cf20-4c05-997b-3c9be5a64e5b",
-  "versionCode": 1,
-  "versionLabel": "0.4",
+  "uuid": "d7f0a975-7cbf-47bc-97fe-646f9abbe34c",
+  "versionCode": 0.1,
+  "versionLabel": "0.1",
   "watchapp": {
     "watchface": false
   }
