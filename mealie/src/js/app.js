@@ -99,6 +99,12 @@ function showMainMenu() {
                 onClick: function(e) {
                     showShoppingLists();
                 }
+              },
+              {
+                title: 'Meal Plans',
+                onClick: function(e) {
+                    showMealplans();
+                }
               }
           ]
         }]
@@ -111,6 +117,4 @@ function showMainMenu() {
     mainMenu.show();
 }
 
-// showMainMenu();
-showMealplans();
-// showRecipe('f9b8aed0-bb85-4f10-91ba-5ae601063152');
+showMainMenu();
