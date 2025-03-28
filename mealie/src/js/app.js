@@ -1,5 +1,5 @@
 var UI = require('ui');
-var Vector2 = require('vector2');
+var Feature = require('platform/feature');
 
 var Mealie = require('mealie');
 
@@ -8,10 +8,21 @@ const token = '***REMOVED***';
 Mealie.setToken(token);
 Mealie.setBase('***REMOVED***');
 
+var titleColor = Feature.color('black', 'black');
+var subtitleColor = Feature.color('#AAAAAA', 'black');
+var bodyColor = Feature.color('black', 'black');
+var backgroundColor = Feature.color('#FFAA00', 'white');
+
+
 function showTextBox(title, body) {
     var card = new UI.Card({
-      title: title,
-      scrollable: true
+        title: title,
+        scrollable: true,
+
+        titleColor: titleColor,
+        subtitleColor: subtitleColor,
+        bodyColor: bodyColor,
+        backgroundColor: backgroundColor
     });
     card.body(body);
     card.show();
@@ -21,7 +32,12 @@ function showList(items) {
     var menu = new UI.Menu({
         sections: [{
             items: items
-        }]
+        }],
+
+        titleColor: titleColor,
+        subtitleColor: subtitleColor,
+        bodyColor: bodyColor,
+        backgroundColor: backgroundColor
     });
 
     menu.on('select', function(e) {
@@ -56,7 +72,12 @@ function showRecipe(id) {
                     }
                   }
               ]
-            }]
+            }],
+
+            titleColor: titleColor,
+            subtitleColor: subtitleColor,
+            bodyColor: bodyColor,
+            backgroundColor: backgroundColor
         });
 
         menu.on('select', function(e) {
@@ -79,7 +100,12 @@ function showMealplans() {
                         showRecipe(i[2]);
                     }
                 }))
-            }]
+            }],
+
+            titleColor: titleColor,
+            subtitleColor: subtitleColor,
+            bodyColor: bodyColor,
+            backgroundColor: backgroundColor
         });
 
         menu.on('select', function(e) {
@@ -107,7 +133,12 @@ function showMainMenu() {
                 }
               }
           ]
-        }]
+        }],
+
+        titleColor: titleColor,
+        subtitleColor: subtitleColor,
+        bodyColor: bodyColor,
+        backgroundColor: backgroundColor
     });
 
     mainMenu.on('select', function(e) {
