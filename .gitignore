@@ -1,4 +1,3 @@
-test.pl
-mealie/build
+build/
 *.swp
 *.lock-waf*
