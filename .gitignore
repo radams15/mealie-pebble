@@ -1,3 +1,5 @@
+key.txt
 build/
 *.swp
 *.lock-waf*
+src/pkjs/secrets.js

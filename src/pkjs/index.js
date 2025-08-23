@@ -1,6 +1,16 @@
+var Mealie = require('./mealie');
+var Secrets = require('./secrets');
+
+Mealie.setBase(Secrets.base);
+Mealie.setToken(Secrets.apiKey);
+
 Pebble.addEventListener('ready', 
   function(e) {
     console.log('PebbleKit JS ready!');
+    Mealie.getShoppingLists(function (data) {
+        console.log(data);
+    });
+
     setInterval(myTimer, 1000);
   }
 );
