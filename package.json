@@ -25,7 +25,8 @@
     },
     "messageKeys": [
       "temp",
-      "hello"
+      "hello",
+      "REQUEST"
     ],
     "resources": {
       "media": []

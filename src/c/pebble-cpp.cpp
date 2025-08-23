@@ -29,6 +29,12 @@ private:
 MAIN {
     MainWindow window;
     AppMessage appmessage;
+    
+    psleep(1000);
+    
+    AMDictionary testDict;
+    testDict.Write(MESSAGE_KEY_temp, (uint32_t) 69);
+    appmessage.OutboxSend();
 
     window.StackPush(true);
     app_event_loop();

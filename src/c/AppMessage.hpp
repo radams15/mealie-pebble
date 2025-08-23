@@ -20,18 +20,27 @@ namespace Pebble {
 
             void OutboxSent(AMDictionary dict);
             void OutboxSent(DictionaryIterator *iterator);
-        private:
-
+            
+            void OutboxSend();
+            
+            private:
     };
 
 
     class AMDictionary {
         public:
+			AMDictionary();
             AMDictionary(DictionaryIterator* iterator);
+            
             AMTuple Find(const uint32_t key);
+            
+			void Write(uint32_t key, const uint8_t* value, uint16_t size);
+			void Write(uint32_t key, const char* value);
+            void Write(uint32_t key, uint32_t value);
+            void Write(uint32_t key, int32_t value);
+
 
         private:
-
             DictionaryIterator* _dictIt;
     };
 

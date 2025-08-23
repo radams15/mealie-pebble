@@ -20,13 +20,33 @@ indent_mode=2
 [project]
 name=mealie-pebble
 base_path=/home/rhys/scripts/mealie-pebble
+description=
+file_patterns=
 
 [long line marker]
 long_line_behaviour=1
 long_line_column=72
 
 [files]
-current_page=0
+current_page=3
+FILE_NAME_0=496;C++;0;EUTF-8;1;1;0;%2Fhome%2Frhys%2Fscripts%2Fmealie-pebble%2Fsrc%2Fc%2Fpebble-cpp.cpp;0;4
+FILE_NAME_1=628;C++;0;EUTF-8;1;1;0;%2Fhome%2Frhys%2Fscripts%2Fmealie-pebble%2Fsrc%2Fc%2FAppMessage.hpp;0;4
+FILE_NAME_2=1832;C++;0;EUTF-8;1;1;0;%2Fhome%2Frhys%2Fscripts%2Fmealie-pebble%2Fsrc%2Fc%2FAppMessage.cpp;0;4
+FILE_NAME_3=798;Javascript;0;EUTF-8;1;1;0;%2Fhome%2Frhys%2Fscripts%2Fmealie-pebble%2Fsrc%2Fpkjs%2Findex.js;0;4
+FILE_NAME_4=118;Javascript;0;EUTF-8;1;1;0;%2Fhome%2Frhys%2Fscripts%2Fmealie-pebble%2Fsrc%2Fpkjs%2Fmealie.js;0;4
+FILE_NAME_5=538;JSON;0;EUTF-8;1;1;0;%2Fhome%2Frhys%2Fscripts%2Fmealie-pebble%2Fpackage.json;0;4
 
 [VTE]
 last_dir=/home/rhys
+
+[build-menu]
+EX_00_LB=_Execute
+EX_00_CM=make build emu
+EX_00_WD=%p
+C++FT_01_LB=_Build
+C++FT_01_CM=make build
+C++FT_01_WD=%p
+filetypes=C++;
+C++FT_02_LB=_Lint
+C++FT_02_CM=cppcheck --language=c++ --enable=warning,style --template=gcc "%f"
+C++FT_02_WD=

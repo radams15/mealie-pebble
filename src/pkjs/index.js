@@ -11,16 +11,11 @@ Pebble.addEventListener('ready',
         console.log(data);
     });
 
-    setInterval(myTimer, 1000);
+    // setInterval(myTimer, 1000);
   }
 );
 
-function sendData() {
-    var dictionary = {
-      'temp': Math.random() * 10,
-      'hello': 'hello world!'
-    };
-
+function sendData(dictionary) {
     Pebble.sendAppMessage(dictionary,
       function(e) {
         console.log('Message sent to Pebble successfully!');
@@ -39,7 +34,9 @@ function myTimer() {
 
 Pebble.addEventListener('appmessage',
   function(e) {
-      console.log('AppMessage received!');
+	  var payload = e.payload;
+	  
+      console.log('AppMessage received!' + JSON.stringify(payload));
       sendData();
   }                     
 );

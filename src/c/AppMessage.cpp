@@ -55,17 +55,51 @@ void AppMessage::OutboxSent(DictionaryIterator *iterator) {
   OutboxSent(AMDictionary(iterator));
 }
 
+void AppMessage::OutboxSend() {
+  app_message_outbox_send();
+}
+
 
 
 
 AMDictionary::AMDictionary(DictionaryIterator* iterator)
-    : _dictIt(iterator){
-    
+	: _dictIt(iterator) {
+		
+}
+
+AMDictionary::AMDictionary() {
+	app_message_outbox_begin(&_dictIt);   
 }
 
 AMTuple AMDictionary::Find(const uint32_t key) {
-    return AMTuple(dict_find(_dictIt, key));
+	Tuple* tuple = dict_find(_dictIt, key);
+	
+	if(tuple == NULL) {
+		APP_LOG(APP_LOG_LEVEL_ERROR, "Tuple find error!");
+		for(;;);
+	} else {
+		return AMTuple(tuple);
+	}
 }
+
+void AMDictionary::Write(uint32_t key, const uint8_t* value, uint16_t size) {
+	dict_write_data(_dictIt, key, value, size);
+}
+
+void AMDictionary::Write(uint32_t key, const char* value) {
+	dict_write_cstring(_dictIt, key, value);
+}
+
+void AMDictionary::Write(uint32_t key, uint32_t value) {
+	dict_write_uint32(_dictIt, key, value);
+}
+
+void AMDictionary::Write(uint32_t key, int32_t value) {
+	dict_write_int32(_dictIt, key, value);
+}
+
+
+
 
 
 AMTuple::AMTuple(Tuple* tuple) : _tuple(tuple) {
