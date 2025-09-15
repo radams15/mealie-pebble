@@ -24,9 +24,8 @@
       "watchface": false
     },
     "messageKeys": [
-      "temp",
-      "hello",
-      "REQUEST"
+      "REQUEST",
+      "RECIPE_ID"
     ],
     "resources": {
       "media": []

@@ -7,11 +7,6 @@ Mealie.setToken(Secrets.apiKey);
 Pebble.addEventListener('ready', 
   function(e) {
     console.log('PebbleKit JS ready!');
-    Mealie.getShoppingLists(function (data) {
-        console.log(data);
-    });
-
-    // setInterval(myTimer, 1000);
   }
 );
 
@@ -26,15 +21,24 @@ function sendData(dictionary) {
     );
 }
 
-
-
-function myTimer() {
-    sendData();
+function handleRequest(payload) {
+	switch(payload.REQUEST) {
+		
+		case "RECIPE_ID":
+			console.log(`RECIPE_ID request received: id=${payload.RECIPE_ID}`);
+			break;
+			
+		default:
+			console.log('Unable to handle request type ' + payload.REQUEST);
+	}
 }
+
 
 Pebble.addEventListener('appmessage',
   function(e) {
 	  var payload = e.payload;
+	  
+	  handleRequest(payload);
 	  
       console.log('AppMessage received!' + JSON.stringify(payload));
       sendData();

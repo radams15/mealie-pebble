@@ -32,11 +32,6 @@ void AppMessage::InboxReceived(DictionaryIterator *iterator) {
 
 void AppMessage::InboxReceived(AMDictionary dict) {
   APP_LOG(APP_LOG_LEVEL_ERROR, "Message received!");
-
-  static char buffer[16];
-  snprintf(buffer, 16, "Data: %d", (int) dict.Find(MESSAGE_KEY_temp));
-  APP_LOG(APP_LOG_LEVEL_ERROR, buffer);
-  APP_LOG(APP_LOG_LEVEL_ERROR, (char*) dict.Find(MESSAGE_KEY_hello));
 }
 
 void AppMessage::OutboxSent(AMDictionary dict) {
