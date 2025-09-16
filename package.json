@@ -25,6 +25,7 @@
     },
     "messageKeys": [
       "REQUEST",
+      "RESPONSE",
       "RECIPE_ID"
     ],
     "resources": {

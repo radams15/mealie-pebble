@@ -3,6 +3,7 @@
 #include "ChoiceLayer.hpp"
 #include "AppMessage.hpp"
 #include "RecipeWindow.hpp"
+#include "ApiClient.hpp"
 
 using namespace Pebble;
 
@@ -25,23 +26,20 @@ private:
     ChoiceLayer* menuLayer;
 };
 
-void makeRequest(AppMessage& appmessage) {
-	AMDictionary testDict;
-    testDict.Write(MESSAGE_KEY_REQUEST, "RECIPE_ID");
-	testDict.Write(MESSAGE_KEY_RECIPE_ID, "classic-banoffee-pie");
-    appmessage.OutboxSend();
+void makeRequest(ApiClient& client) {
+	client.requestRecipe("classic-banoffee-pie");
 }
 
  
 MAIN {
-    // MainWindow window;
-	RecipeWindow window("classic-banoffee-pie");
+    MainWindow window;
+	// RecipeWindow window("classic-banoffee-pie");
 
-    AppMessage appmessage;
+    ApiClient client;
     
     psleep(1000); // TODO: remove hack
     
-    makeRequest(appmessage);
+    makeRequest(client);
 
     window.StackPush(true);
     app_event_loop();

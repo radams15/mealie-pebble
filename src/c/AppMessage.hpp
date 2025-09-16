@@ -11,17 +11,17 @@ namespace Pebble {
         public:
             AppMessage();
 
-            void InboxReceived(AMDictionary dict);
+            virtual void InboxReceived(AMDictionary dict);
             void InboxReceived(DictionaryIterator *iterator);
 
-            void InboxDropped(AppMessageResult reason);
+            virtual void InboxDropped(AppMessageResult reason);
 
-            void OutboxFailed(DictionaryIterator *iterator, AppMessageResult reason);
+            virtual void OutboxFailed(DictionaryIterator *iterator, AppMessageResult reason);
 
-            void OutboxSent(AMDictionary dict);
+            virtual void OutboxSent(AMDictionary dict);
             void OutboxSent(DictionaryIterator *iterator);
             
-            void OutboxSend();
+            virtual void OutboxSend();
             
             private:
     };

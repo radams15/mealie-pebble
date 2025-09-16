@@ -26,6 +26,9 @@ function handleRequest(payload) {
 		
 		case "RECIPE_ID":
 			console.log(`RECIPE_ID request received: id=${payload.RECIPE_ID}`);
+			sendData({
+				RESPONSE: 100	
+			});
 			break;
 			
 		default:
